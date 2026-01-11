@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>upitel.shop</title>
+    <meta name="description" content="" >
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="video-container" id="videoContainer" aria-hidden="true">
+    <video
+      id="introVideo"
+      src="images/upitelmovie.MP4"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+        <script>
+    const video = document.getElementById("introVideo");
+    const container = document.getElementById("videoContainer");
+
+    // 動画が最後まで再生されたらフェードアウト
+    video.addEventListener("ended", () => {
+      container.classList.add("fade-out");
+    });
+
+    // フェード完了後に完全に消す（任意だが推奨）
+    container.addEventListener("transitionend", (e) => {
+      if (e.propertyName === "opacity") {
+        container.style.display = "none";
+      }
+    });
+        </script>
+
+
+</body>
+</html>
